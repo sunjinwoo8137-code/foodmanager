@@ -14,16 +14,124 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      meal_overrides: {
+        Row: {
+          created_at: string
+          id: string
+          meal_date: string
+          meal_type: Database["public"]["Enums"]["meal_type"]
+          state: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          meal_date: string
+          meal_type: Database["public"]["Enums"]["meal_type"]
+          state: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          meal_date?: string
+          meal_type?: Database["public"]["Enums"]["meal_type"]
+          state?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          department: string
+          id: string
+          name: string
+          roll_number: string
+        }
+        Insert: {
+          created_at?: string
+          department: string
+          id: string
+          name: string
+          roll_number: string
+        }
+        Update: {
+          created_at?: string
+          department?: string
+          id?: string
+          name?: string
+          roll_number?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      votes: {
+        Row: {
+          created_at: string
+          id: string
+          meal_date: string
+          meal_type: Database["public"]["Enums"]["meal_type"]
+          updated_at: string
+          user_id: string
+          will_eat: boolean
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          meal_date: string
+          meal_type: Database["public"]["Enums"]["meal_type"]
+          updated_at?: string
+          user_id: string
+          will_eat: boolean
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          meal_date?: string
+          meal_type?: Database["public"]["Enums"]["meal_type"]
+          updated_at?: string
+          user_id?: string
+          will_eat?: boolean
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "student"
+      meal_type: "breakfast" | "lunch" | "snacks"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +258,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "student"],
+      meal_type: ["breakfast", "lunch", "snacks"],
+    },
   },
 } as const
