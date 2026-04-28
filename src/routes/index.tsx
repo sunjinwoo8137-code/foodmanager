@@ -50,6 +50,22 @@ function LandingPage() {
           </span>
           Food Manager
         </Link>
+        <div className="hidden sm:flex items-center gap-2">
+          <Button
+            variant={mode === "login" ? "secondary" : "ghost"}
+            onClick={() => setMode("login")}
+            className="rounded-xl"
+          >
+            Log in
+          </Button>
+          <Button
+            variant={mode === "signup" ? "default" : "ghost"}
+            onClick={() => setMode("signup")}
+            className={mode === "signup" ? "rounded-xl bg-gradient-primary text-primary-foreground shadow-glow" : "rounded-xl"}
+          >
+            Register
+          </Button>
+        </div>
       </header>
 
       <section className="max-w-7xl mx-auto px-6 pt-6 pb-16 grid lg:grid-cols-2 gap-12 items-center">
@@ -57,11 +73,11 @@ function LandingPage() {
           <div className="inline-flex items-center gap-2 rounded-full bg-accent/60 px-3 py-1 text-xs font-medium text-accent-foreground">
             <Leaf className="size-3.5" /> Cut hostel food waste, one meal at a time
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold leading-[1.05]">
+          <h1 className="font-display text-5xl md:text-7xl font-semibold leading-[1.02] tracking-tight">
             Declare your meals.<br />
-            <span className="bg-gradient-primary bg-clip-text text-transparent">Save tomorrow's food.</span>
+            <em className="font-serif italic font-normal bg-gradient-primary bg-clip-text text-transparent">Save tomorrow's food.</em>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-md">
+          <p className="text-lg text-muted-foreground max-w-md leading-relaxed">
             A simple way for hostel students to tell the mess in advance whether they'll eat — so the kitchen cooks just enough.
           </p>
           <div className="grid sm:grid-cols-3 gap-3 pt-2">
@@ -71,18 +87,33 @@ function LandingPage() {
           </div>
         </div>
 
-        <Card className="p-7 md:p-8 shadow-elevated rounded-3xl border-border/60 glass">
-          <div className="flex gap-1 p-1 rounded-2xl bg-muted mb-6 w-fit">
-            <button
-              onClick={() => setMode("login")}
-              className={`px-5 py-2 rounded-xl text-sm font-semibold transition-all ${mode === "login" ? "bg-card shadow-soft text-foreground" : "text-muted-foreground"}`}
-            >Log in</button>
-            <button
-              onClick={() => setMode("signup")}
-              className={`px-5 py-2 rounded-xl text-sm font-semibold transition-all ${mode === "signup" ? "bg-card shadow-soft text-foreground" : "text-muted-foreground"}`}
-            >Register</button>
+        <Card className="p-7 md:p-9 shadow-elevated rounded-3xl border-border/60 glass">
+          <div className="mb-6 space-y-1.5">
+            <h2 className="font-display text-3xl font-semibold tracking-tight">
+              {mode === "login" ? "Welcome back" : "Create your account"}
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              {mode === "login"
+                ? "Sign in with your roll number to declare today's meals."
+                : "Join your hostel mess and help reduce food waste."}
+            </p>
           </div>
           {mode === "login" ? <LoginForm /> : <SignupForm onDone={() => setMode("login")} />}
+          <div className="mt-6 pt-5 border-t border-border/60 text-center text-sm text-muted-foreground">
+            {mode === "login" ? (
+              <>New here?{" "}
+                <button onClick={() => setMode("signup")} className="font-semibold text-primary hover:underline underline-offset-4">
+                  Create an account
+                </button>
+              </>
+            ) : (
+              <>Already registered?{" "}
+                <button onClick={() => setMode("login")} className="font-semibold text-primary hover:underline underline-offset-4">
+                  Log in instead
+                </button>
+              </>
+            )}
+          </div>
         </Card>
       </section>
     </main>
